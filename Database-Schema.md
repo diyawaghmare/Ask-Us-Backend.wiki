@@ -1,6 +1,6 @@
 ## Database Schema
 
-### User Schema
+### User 
 
 | Field    | Data Type | Required |
 | -------- | --------- | -------- |
@@ -11,7 +11,7 @@
 | password | String    | true     |
 | password2   | String    | true     |
 
-### Question Schema
+### Question
 
 | Field  | Data Type | Required |
 | ------ | --------- | -------- |
@@ -22,7 +22,7 @@
 | no_of_upvotes | Integer    | false     |
 | author | Foreign Key     | false     |
 
-### Answer Schema
+### Answer
 
 | Field  | Data Type | Required |
 | ------ | --------- | -------- |
@@ -33,13 +33,16 @@
 | no_of_Downvotes | Integer    | false |
 | author | Foreign Key     | false  |
 
-### Profile Schema
+### Profile
 
 | Field  | Data Type | Required |
 | ------ | --------- | -------- |
-| user |Foreign Key| false |
+| user |OneToOne| false |
 | profile_img  |Image| false|
 
-User Table is related to Question, Answer, Profile Table through a foreign key relationship. If a user is deleted from the User Table, then all respective related Questions, Answers and Profile Pictures are also deleted.
+
+User Table is related to ProfileTable through an OneToOne relationship. This means that a user can have only one Profile Image associated with them at a time.
+
+User Table is related to Question and Answer through a foreign key relationship. If a user is deleted from the User Table, then all respective related Questions, Answers are also deleted.
 
 Question Table is related to Answer Table through a foreign key relationship. If a question is deleted from the question Table, then all respective related Answers are also deleted from the Answer Table.
